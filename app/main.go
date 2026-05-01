@@ -11,18 +11,16 @@ import (
 )
 
 func main() {
-	commands := map[string]func() (string, error, bool){"exit": commands.Exit}
-	var command []string
-
+	commands := map[string]func([]string) (string, error, bool){"exit": commands.Exit, "echo": commands.Echo}
 	fmt.Print("$ ")
 
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for scanner.Scan() {
-		command = strings.Fields(scanner.Text())
+		command := strings.Fields(scanner.Text())
 		handler, ok := commands[command[0]]
 		if ok {
-			output, err, fatal := handler()
+			output, err, fatal := handler(command)
 			if err != nil {
 				log.Printf("%v\n", err)
 			}
@@ -31,8 +29,8 @@ func main() {
 			}
 			fmt.Println(output)
 		} else {
-			fmt.Printf("%s: command not found", command[0])
+			fmt.Printf("%s: command not found\n", command[0])
 		}
-		fmt.Printf("\n$ ")
+		fmt.Printf("$ ")
 	}
 }
