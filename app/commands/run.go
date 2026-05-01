@@ -11,8 +11,8 @@ func Run(command []string) (err error, found bool) {
 		return nil, false
 	}
 
-	command[0] = path
-	executable := exec.Command(path, command...)
+	// exec.Run will pass the path to the exec on it's own
+	executable := exec.Command(path, command[1:]...)
 
 	executable.Stderr = os.Stderr
 	executable.Stdin = os.Stdin
