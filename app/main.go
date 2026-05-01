@@ -32,6 +32,8 @@ func main() {
 
 			fmt.Println(output)
 
+		} else if _, found := commands.Run(command); found {
+			// it'll run
 		} else {
 			fmt.Printf("%s: command not found\n", command[0])
 		}
