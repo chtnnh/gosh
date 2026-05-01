@@ -6,13 +6,14 @@ import (
 )
 
 func Run(command []string) (err error, found bool) {
-	path, err := exec.LookPath(command[0])
+	name := command[0]
+	path, err := exec.LookPath(name)
 	if path == "" || err != nil {
 		return nil, false
 	}
 
-	// exec.Run will pass the path to the exec on it's own
 	executable := exec.Command(path, command[1:]...)
+	executable.Args[0] = name
 
 	executable.Stderr = os.Stderr
 	executable.Stdin = os.Stdin
