@@ -4,7 +4,8 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"strings"
+
+	shlex "github.com/desertbit/go-shlex"
 
 	"github.com/chtnnh/gosh/app/commands"
 )
@@ -14,7 +15,12 @@ func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for scanner.Scan() {
-		command := strings.Fields(scanner.Text())
+		posix := true
+		command, err := shlex.Split(scanner.Text(), posix)
+		if err != nil {
+			// TODO: handle error
+			break
+		}
 
 		handler, ok := commands.Handlers[command[0]]
 		if ok {
