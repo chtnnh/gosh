@@ -9,7 +9,8 @@ func ChangeDir(command []string) (output string, fatal bool) {
 	output = ""
 	target := command[1]
 
-	if len(command) == 1 {
+	// TODO: support - to cd into previous directory
+	if len(command) == 1 || command[1] == "~" {
 		// TODO: error handling
 		target, _ = os.UserHomeDir()
 	}
