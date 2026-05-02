@@ -4,7 +4,7 @@ import (
 	"strings"
 )
 
-func Echo(command []string) (output string, err error, fatal bool) {
+func Echo(command []string) (output string, fatal bool) {
 	var builder strings.Builder
 
 	for _, input := range command[1:] {
@@ -12,6 +12,5 @@ func Echo(command []string) (output string, err error, fatal bool) {
 		builder.WriteString(" ")
 	}
 
-	output = builder.String()
-	return output, nil, false
+	return builder.String() + "\n", false
 }

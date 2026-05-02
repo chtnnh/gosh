@@ -3,7 +3,6 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"log"
 	"os"
 	"strings"
 
@@ -20,17 +19,12 @@ func main() {
 		handler, ok := commands.Handlers[command[0]]
 		if ok {
 
-			output, err, fatal := handler(command)
-
-			if err != nil {
-				log.Printf("%v\n", err)
-			}
-
+			output, fatal := handler(command)
 			if fatal {
 				break
 			}
 
-			fmt.Println(output)
+			fmt.Print(output)
 
 		} else if _, found := commands.Run(command); found {
 			// it'll run
