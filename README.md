@@ -1,34 +1,33 @@
-[![progress-banner](https://backend.codecrafters.io/progress/shell/2cf6ee92-a168-44aa-b96c-c6ac0e542e44)](https://app.codecrafters.io/users/chtnnh?r=2qF)
+# gosh
 
-This is a starting point for Go solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
+barebones _shell_ subset in golang
 
-In this challenge, you'll build your own POSIX compliant shell that's capable of
-interpreting shell commands, running external programs and builtin commands like
-cd, pwd, echo and more. Along the way, you'll learn about shell command parsing,
-REPLs, builtin commands, and more.
+0 AI. Check out ["Build Your Own Shell" Challenge](https://codecrafters.io/challenges/shell) to do something similar!
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+### Motivation
+1. get back into go
+2. learn (a bit) about OS calls, shells, processes
 
-# Passing the first stage
+### What's done
+WIP
 
-The entry point for your `shell` implementation is in `app/main.go`. Study and
-uncomment the relevant code, then run the command below to execute the tests on
-our servers:
+### What's coming
+WIP
 
-```sh
-codecrafters submit
-```
+### Dependencies
+WIP
 
-Time to move on to the next stage!
+### Dev Tools
+1. [Zed](https://zed.dev/)
 
-# Stage 2 & beyond
+### Attribution and Thanks
+1. ["Build Your Own Shell" Challenge](https://codecrafters.io/challenges/shell)
 
-Note: This section is for stages 2 and beyond.
+### License
+[Apache 2.0](LICENSE)
 
-1. Ensure you have `go (1.26)` installed locally
-1. Run `./your_program.sh` to run your program, which is implemented in
-   `app/main.go`.
-1. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+### Author
+© Chaitanya Mittal, 2026
+
+### Notice
+Reach out if I have missed out an attribution or something needs to be removed! No harm intended.
